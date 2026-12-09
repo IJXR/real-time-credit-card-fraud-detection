@@ -29,9 +29,13 @@ def make_demo_data(n=6000, seed=42):
 def train_model():
     X, y = make_demo_data()
     xt, xv, yt, yv = train_test_split(X, y, test_size=.25, random_state=42, stratify=y)
-    prep = ColumnTransformer([("numeric", Pipeline([
-        ("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())
-    ]), list(range(len(FEATURES)))])
+    numeric_pipeline = Pipeline([
+        ("impute", SimpleImputer(strategy="median")),
+        ("scale", StandardScaler()),
+    ])
+    prep = ColumnTransformer(
+        transformers=[("numeric", numeric_pipeline, list(range(len(FEATURES)))]
+    )
     model = Pipeline([("prep", prep), ("classifier", LogisticRegression(
         class_weight="balanced", max_iter=1000
     ))])
