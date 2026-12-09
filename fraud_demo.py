@@ -34,7 +34,7 @@ def train_model():
         ("scale", StandardScaler()),
     ])
     prep = ColumnTransformer(
-        transformers=[("numeric", numeric_pipeline, list(range(len(FEATURES)))]
+        transformers=[("numeric", numeric_pipeline, [0, 1, 2, 3])]
     )
     model = Pipeline([("prep", prep), ("classifier", LogisticRegression(
         class_weight="balanced", max_iter=1000
